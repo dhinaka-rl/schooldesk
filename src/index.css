@@ -1,0 +1,489 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- General ---- */
+  --color-page: #fafaf7;
+  --color-body: #1c1917;
+  --color-muted: #44403c;
+  --color-hint: #94a3b8;
+  --color-label: #475569;
+  --color-title: #2b0a1f;
+  --color-heading: #2b0a1f;
+  --color-link: #ea8a00;
+  --color-link-hover: #b45309;
+
+  /* ---- Sidebar ---- */
+  --color-side-bg: #4a0a33;
+  --color-side-text: #f3e4ee;
+  --color-side-label: #d9b8cc;
+  --color-side-active: #ffffff;
+  --color-side-active-bg: #ffffff1f;
+  --color-side-accent: #f59e0b;
+  --color-side-hover: #ffffff14;
+  --color-side-hover-text: #ffffff;
+  --color-side-line: #ffffff26;
+  --color-brand: #ffffff;
+  --color-logo-bg: #f59e0b;
+  --color-logo-icon: #f59e0b;
+
+  /* ---- Header ---- */
+  --color-header-bg: #1fd1d6;
+  --color-header-line: #1fd1d6;
+  --color-bell: #4a0a33;
+  --color-bell-hover: #000000;
+  --color-dot: #ef233c;
+  --color-avatar-main: #4a0a33;
+  --color-avatar-text: #ffffff;
+
+  /* ---- Cards ---- */
+  --color-card: #ffffff;
+  --color-line: #e7e5e4;
+  --color-line-soft: #eeeceb;
+  --color-soft: #f1f0ee;
+  --color-stat1: #4a0a33;
+  --color-stat2: #0f7a5a;
+  --color-stat3: #f59e0b;
+  --color-stat4: #6d3fc0;
+  --color-stat-num: #1c1917;
+  --color-welcome: #f5c518;
+
+  /* ---- Charts ---- */
+  --color-bar: #4a0a33;
+  --color-bar-hover: #f59e0b;
+  --color-track: #e7e5e4;
+  --color-dist-student: #4a0a33;
+  --color-dist-teacher: #f59e0b;
+  --color-dist-admin: #ef233c;
+
+  /* ---- Table ---- */
+  --color-th-bg: #4a0a33;
+  --color-th-text: #ffffff;
+  --color-th-hover: #fcd34d;
+  --color-th-line: #4a0a33;
+  --color-row-odd: #ffffff;
+  --color-row-even: #fafaf9;
+  --color-row-hover: #fef3c7;
+
+  /* ---- Badges ---- */
+  --color-admin-bg: #fee2e2;
+  --color-admin-text: #dc2626;
+  --color-admin-line: #fecaca;
+  --color-teacher-bg: #fde9c4;
+  --color-teacher-text: #c2410c;
+  --color-teacher-line: #fcd9a0;
+  --color-student-bg: #e0f2fe;
+  --color-student-text: #0369a1;
+  --color-student-line: #bae6fd;
+  --color-active-bg: #d1fae5;
+  --color-active-text: #065f46;
+  --color-inactive-bg: #e7e5e4;
+  --color-inactive-text: #334155;
+
+  /* ---- User circles ---- */
+  --color-av1: #4a0a33;
+  --color-av2: #0f7a5a;
+  --color-av3: #0f766e;
+  --color-av4: #9f1239;
+  --color-av5: #3730a3;
+  --color-av6: #c2410c;
+
+  /* ---- Buttons ---- */
+  --color-btn: #4a0a33;
+  --color-btn-text: #ffffff;
+  --color-btn-hover: #f59e0b;
+  --color-btn-hover-text: #2b0a1f;
+  --color-page-active: #4a0a33;
+  --color-page-active-text: #ffffff;
+  --color-page-hover: #f5f5f4;
+  --color-cancel-hover: #fafaf9;
+  --color-danger: #be123c;
+  --color-danger-hover: #9f1239;
+
+  /* ---- Row icons ---- */
+  --color-act-view: #4a0a33;
+  --color-act-view-bg: #f3e4ee;
+  --color-act-edit: #b45309;
+  --color-act-edit-bg: #fef3c7;
+  --color-act-delete: #be123c;
+  --color-act-delete-bg: #ffe4e6;
+
+  /* ---- Inputs ---- */
+  --color-input-line: #f5eeea;
+  --color-input-bg: #ffffff;
+  --color-focus: #ffffff;
+  --color-focus-ring: #b0c2db;
+
+  /* ---- Messages and modal ---- */
+  --color-ok: #059669;
+  --color-bad: #e11d48;
+  --color-modal-line: #f59e0b;
+  --color-close: #64748b;
+  --color-close-hover: #1e293b;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.fade-up { animation: fadeUp .5s ease both; }
+.pop { animation: pop .22s ease both; }
+.slide-in { animation: slideIn .3s ease both; }
+.grow-y { transform-origin: bottom; animation: growY .9s cubic-bezier(.2,.8,.2,1) both; }
+.grow-x { transform-origin: left; animation: growX .9s cubic-bezier(.2,.8,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Welcome banner (image: public/school-bg.jpg) ---------- */
+
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.1); } }
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.welcome-banner {
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 40px 48px;
+  color: #ffffff;
+  background: #0e4637;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* layer 1: the image (slowly zooms) */
+.welcome-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/school-bg.webp") right 35% / cover no-repeat;
+  transform: scale(1);
+  z-index: 0;
+}
+
+
+.welcome-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 70, 55, 0.97) 0%,
+    rgba(14, 70, 55, 0.88) 28%,
+    rgba(14, 70, 55, 0.2) 52%,
+    rgba(14, 70, 55, 0) 70%
+  );
+  z-index: 1;
+}
+
+
+.welcome-banner > * {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-banner .welcome-tag {
+  color: var(--color-welcome);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: fadeUp .6s ease .1s both;
+}
+
+.welcome-banner h2 {
+  color: #ffffff;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+  animation: fadeUp .6s ease .25s both;
+}
+
+.welcome-banner .welcome-text {
+  color: #e6f4ef;
+  font-size: 14px;
+  line-height: 1.5;
+  animation: fadeUp .6s ease .4s both;
+}
+
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2.4s ease-in-out 1s 1;
+}
+
+@media (max-width: 640px) {
+  .welcome-banner {
+    min-height: 240px;
+    padding: 24px 20px;
+  }
+
+  .welcome-banner::after {
+    background: linear-gradient(
+      90deg,
+      rgba(14, 70, 55, 0.98) 0%,
+      rgba(14, 70, 55, 0.9) 70%,
+      rgba(14, 70, 55, 0.6) 100%
+    );
+  }
+
+  .welcome-banner h2 { font-size: 20px; }
+  .welcome-banner .welcome-tag { font-size: 11px; }
+  .welcome-banner .welcome-text { font-size: 12px; }
+}
+
+/* ---------- Login page (image: public/login-bg.jpg) ---------- */
+
+.login-screen {
+  position: relative;
+  overflow: hidden;
+  background: #0adda5;
+}
+
+.login-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/login-bg 1.webp") center / cover no-repeat;
+}
+
+.login-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 39, 29, 0.45);
+}
+
+.login-screen > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Dark mode (Task 9: theme comes from Redux) ---------- */
+
+html.dark {
+  color-scheme: dark;
+
+  /* General */
+  --color-page: #0f1115;
+  --color-body: #e7e5e4;
+  --color-muted: #a8a29e;
+  --color-hint: #78716c;
+  --color-label: #cbd5e1;
+  --color-title: #f5f5f4;
+  --color-heading: #f5f5f4;
+  --color-link: #fbbf24;
+  --color-link-hover: #fcd34d;
+
+  /* Sidebar */
+  --color-side-bg: #2a0620;
+
+  /* Header */
+  --color-header-bg: #1c1b22;
+  --color-bell: #fbbf24;
+  --color-bell-hover: #ffffff;
+  --color-avatar-main: #65f50b;
+  --color-avatar-text: #2b0a1f;
+
+  /* Cards */
+  --color-card: #1c1b22;
+  --color-line: #33313b;
+  --color-line-soft: #2a2830;
+  --color-soft: #27252e;
+  --color-stat1: #d98ac0;
+  --color-stat-num: #f5f5f4;
+
+  /* Charts */
+  --color-bar: #320520;
+  --color-track: #7c7988;
+  --color-dist-student: #26091a;
+
+  /* Table */
+  --color-row-odd: #1c1b22;
+  --color-row-even: #17161c;
+  --color-row-hover: #3a2d18;
+
+  /* Badges */
+  --color-admin-bg: #4c1d24;
+  --color-admin-text: #fca5a5;
+  --color-admin-line: #7f1d1d;
+  --color-teacher-bg: #4a2f10;
+  --color-teacher-text: #fdba74;
+  --color-teacher-line: #7c4a14;
+  --color-student-bg: #0c2d44;
+  --color-student-text: #7dd3fc;
+  --color-student-line: #0c4a6e;
+  --color-active-bg: #064e07;
+  --color-active-text: #6ee7b7;
+  --color-inactive-bg: #47413d;
+  --color-inactive-text: #f27a11;
+
+  /* Buttons */
+  --color-page-active: #f59e0b;
+  --color-page-active-text: #2b0a1f;
+  --color-page-hover: #2a2830;
+  --color-cancel-hover: #2a2830;
+
+  /* Row icons */
+  --color-act-view: #e9b8d6;
+  --color-act-view-bg: #3b1530;
+  --color-act-edit: #fbbf24;
+  --color-act-edit-bg: #3a2d18;
+  --color-act-delete: #fb7185;
+  --color-act-delete-bg: #4c1d24;
+
+  /* Inputs */
+  --color-input-line: #4b4953;
+  --color-input-bg: #12111a;
+  --color-focus-ring: #78350f;
+
+  /* Modal */
+  --color-close: #a8a29e;
+  --color-close-hover: #ffffff;
+}
+
+
+html.dark .bg-\[\#e3f7f0\] { background-color: #0f2f27; }
+html.dark .border-\[\#c9eadf\] { border-color: #1f4d41; }
+html.dark .text-\[\#0f3d33\] { color: #d1fae5; }
+
+html.dark .login-screen::after { background: rgba(0, 0, 0, 0.6); }
+
+
+html.dark {
+  --color-header-bg: #0b0c0b;
+  --color-bell: #fcd34d;
+  --color-bell-hover: #ffffff;
+}
+
+html.dark header {
+  border-bottom: 1px solid #1d5a5e;
+}
+
+
+html.dark header .bg-white\/40 {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+
+html.dark header .border-black\/20 {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+
+html.dark aside {
+  background-color: #2a0620;
+  border-right: 1px solid #4a0a33;
+}
+
+html.dark .welcome-banner::before,
+html.dark .login-screen::before {
+  filter: brightness(0.7);
+}
+/* ---------- Skeleton loading (Task 10) ---------- */
+.skeleton {
+  background: var(--color-soft);
+  border-radius: 0.25rem;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+.sorting-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(143, 142, 147, 0.6);
+  border-radius: 3px;
+ background: linear-gradient(135deg, #8a1b5d, #4a0a33);
+ 
+  transition: all 0.3s ease;
+}
+
+.sorting-box:hover {
+  border-color: #a6a4ad;
+  box-shadow: 0 0 24px rgba(28, 28, 29, 0.4);
+ 
+}
+
+.sorting-icon {
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.sorting-label {
+  color: #efeef2;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sorting-select {
+  max-width: 155px;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+
+.sorting-select option {
+  background: #0c0d0e;
+  color: white;
+}
+/* Clear Filters Button */
+.clear-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #34d399;
+  border-radius: 10px;
+ background: linear-gradient(135deg, #24e207, #059669);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.clear-filter-count {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.clear-filter-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #040404);
+  border-color: #1aea12;
+  box-shadow: 0 0 22px rgba(10, 224, 6, 0.5);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
